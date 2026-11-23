@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NDC National Executive Conference – Neon Sign</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tilt+Neon&family=Monoton&display=swap">
+<style>
+:root{
+  --tube:#c9fbff; --cyan:#19e6ff; --blue:#0a7cff; --deep:#0640c8;
+  --wall:#07090f; --wall2:#10141e; --text:#9fdcff;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--wall:#05070c}}
+:root[data-theme="dark"]{--wall:#05070c}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  background:var(--wall);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;font-family:'Tilt Neon',system-ui,sans-serif;
+}
+.wall{
+  position:relative;width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 50%, rgba(10,124,255,.28), transparent 70%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.018) 0 2px, transparent 2px 120px),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 2px, transparent 2px 60px),
+    linear-gradient(180deg,var(--wall2),var(--wall));
+  animation:wallpulse 2.4s ease-in-out infinite;
+}
+.wall::after{ /* vignette */
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.85) 100%);
+}
+.sign{
+  position:relative;z-index:2;text-align:center;
+  padding:clamp(18px,4vw,48px) clamp(20px,5vw,64px);
+  border-radius:28px;
+  max-width:94vw;
+}
+.sign::before{ /* backing plate */
+  content:"";position:absolute;inset:0;border-radius:28px;
+  background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,0) 40%),rgba(4,8,18,.72);
+  border:1px solid rgba(120,190,255,.14);
+  box-shadow:inset 0 0 40px rgba(0,0,0,.8),0 30px 80px rgba(0,0,0,.7);
+  z-index:-1;
+}
+.frame{ /* neon border tube */
+  position:absolute;inset:10px;border-radius:20px;
+  border:3px solid var(--tube);
+  box-shadow:
+    0 0 2px #fff,0 0 6px var(--cyan),0 0 14px var(--cyan),
+    inset 0 0 6px var(--cyan),inset 0 0 18px var(--blue),
+    0 0 36px var(--blue),0 0 80px var(--blue);
+  animation:pulse 2.4s ease-in-out infinite;
+  pointer-events:none;
+}
+.eyebrow,.title{
+  margin:0;font-weight:400;color:var(--tube);
+  -webkit-text-stroke:.6px rgba(255,255,255,.9);
+  animation:pulse 2.4s ease-in-out infinite;
+}
+.eyebrow{
+  font-size:clamp(20px,4.6vw,44px);letter-spacing:.14em;
+  text-shadow:
+    0 0 2px #fff,0 0 6px var(--tube),0 0 12px var(--cyan),
+    0 0 24px var(--cyan),0 0 48px var(--blue),0 0 90px var(--blue);
+  margin-bottom:clamp(10px,2vw,22px);
+}
+.title{
+  font-size:clamp(34px,9vw,112px);line-height:1.02;letter-spacing:.04em;
+  text-shadow:
+    0 0 2px #fff,0 0 5px #fff,0 0 10px var(--tube),0 0 20px var(--cyan),
+    0 0 40px var(--cyan),0 0 80px var(--blue),0 0 140px var(--blue),0 0 220px var(--deep);
+}
+.title span{display:block}
+/* occasional tube flicker on one line */
+.flick{animation:pulse 2.4s ease-in-out infinite, flicker 7s linear infinite}
+.floor{ /* reflected glow on surface below */
+  position:absolute;left:50%;bottom:6%;width:70%;height:90px;
+  transform:translateX(-50%);z-index:1;
+  background:radial-gradient(ellipse at center,rgba(25,230,255,.35),transparent 70%);
+  filter:blur(18px);animation:pulse 2.4s ease-in-out infinite;
+}
+.sheen{ /* glass reflection */
+  position:absolute;inset:0;border-radius:28px;pointer-events:none;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.07) 42%,transparent 54%);
+}
+@keyframes pulse{
+  0%,100%{opacity:1;filter:brightness(1.15)}
+  50%{opacity:.35;filter:brightness(.7)}
+}
+@keyframes wallpulse{0%,100%{filter:brightness(1)}50%{filter:brightness(.82)}}
+@keyframes flicker{
+  0%,18%,22%,62%,64%,100%{opacity:1}
+  20%,63%{opacity:.4}
+}
+@media (prefers-reduced-motion: reduce){
+  .wall,.frame,.eyebrow,.title,.floor,.flick{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="wall">
+  <div class="floor"></div>
+  <div class="sign" role="img" aria-label="NDC National Executives Conference, upcoming event">
+    <div class="frame"></div>
+    <div class="sheen"></div>
+    <p class="eyebrow">Upcoming Event</p>
+    <h1 class="title">
+      <span>NDC National</span>
+      <span class="flick">Delegates Conference</span>
+    </h1>
+  </div>
+</div>
+</body>
+</html>
